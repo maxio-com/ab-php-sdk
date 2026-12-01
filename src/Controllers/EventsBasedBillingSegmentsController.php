@@ -12,6 +12,7 @@ namespace AdvancedBillingLib\Controllers;
 
 use AdvancedBillingLib\Exceptions\ApiException;
 use AdvancedBillingLib\Exceptions\EventBasedBillingListSegmentsErrorsException;
+use AdvancedBillingLib\Exceptions\EventBasedBillingSegmentException;
 use AdvancedBillingLib\Exceptions\EventBasedBillingSegmentWriteErrorResponseException;
 use AdvancedBillingLib\Exceptions\SegmentPricePointErrorsException;
 use AdvancedBillingLib\Models\BulkCreateSegments;
@@ -296,7 +297,8 @@ class EventsBasedBillingSegmentsController extends BaseController
             ->throwErrorOn(
                 '422',
                 ErrorType::initWithErrorTemplate(
-                    'HTTP Response Not OK. Status code: {$statusCode}. Response: \'{$response.body}\'.'
+                    'HTTP Response Not OK. Status code: {$statusCode}. Response: \'{$response.body}\'.',
+                    EventBasedBillingSegmentException::class
                 )
             )
             ->type(ListSegmentsResponse::class);
@@ -353,7 +355,8 @@ class EventsBasedBillingSegmentsController extends BaseController
             ->throwErrorOn(
                 '422',
                 ErrorType::initWithErrorTemplate(
-                    'HTTP Response Not OK. Status code: {$statusCode}. Response: \'{$response.body}\'.'
+                    'HTTP Response Not OK. Status code: {$statusCode}. Response: \'{$response.body}\'.',
+                    EventBasedBillingSegmentException::class
                 )
             )
             ->type(ListSegmentsResponse::class);

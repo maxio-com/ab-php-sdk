@@ -376,6 +376,8 @@ try {
     );
     echo 'ListSegmentsResponse:';
     var_dump($result);
+} catch (EventBasedBillingSegmentException $exp) {
+    echo 'Caught EventBasedBillingSegmentException:', $exp;
 } catch (ApiException $exp) {
     echo 'Caught:', $exp;
 }
@@ -386,7 +388,7 @@ try {
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
 | 404 | Not Found | `ApiException` |
-| 422 | Unprocessable Entity (WebDAV) | `ApiException` |
+| 422 | Unprocessable Entity (WebDAV) | [`EventBasedBillingSegmentException`](../../doc/models/event-based-billing-segment-exception.md) |
 
 
 # Bulk Update Segments
@@ -443,6 +445,8 @@ try {
     );
     echo 'ListSegmentsResponse:';
     var_dump($result);
+} catch (EventBasedBillingSegmentException $exp) {
+    echo 'Caught EventBasedBillingSegmentException:', $exp;
 } catch (ApiException $exp) {
     echo 'Caught:', $exp;
 }
@@ -453,5 +457,5 @@ try {
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
 | 404 | Not Found | `ApiException` |
-| 422 | Unprocessable Entity (WebDAV) | `ApiException` |
+| 422 | Unprocessable Entity (WebDAV) | [`EventBasedBillingSegmentException`](../../doc/models/event-based-billing-segment-exception.md) |
 
