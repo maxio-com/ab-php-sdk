@@ -197,6 +197,21 @@ class Customer implements \JsonSerializable
     private $brandingThemeId = [];
 
     /**
+     * @var array
+     */
+    private $electronicAddressKind = [];
+
+    /**
+     * @var array
+     */
+    private $electronicAddressValue = [];
+
+    /**
+     * @var array
+     */
+    private $autopayEnrollment = [];
+
+    /**
      * Returns First Name.
      * The first name of the customer
      */
@@ -1296,6 +1311,111 @@ class Customer implements \JsonSerializable
     }
 
     /**
+     * Returns Electronic Address Kind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`.
+     * Returned as `null` when the customer has no electronic address.
+     */
+    public function getElectronicAddressKind(): ?string
+    {
+        if (count($this->electronicAddressKind) == 0) {
+            return null;
+        }
+        return $this->electronicAddressKind['value'];
+    }
+
+    /**
+     * Sets Electronic Address Kind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`.
+     * Returned as `null` when the customer has no electronic address.
+     *
+     * @maps electronic_address_kind
+     */
+    public function setElectronicAddressKind(?string $electronicAddressKind): void
+    {
+        $this->electronicAddressKind['value'] = $electronicAddressKind;
+    }
+
+    /**
+     * Unsets Electronic Address Kind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`.
+     * Returned as `null` when the customer has no electronic address.
+     */
+    public function unsetElectronicAddressKind(): void
+    {
+        $this->electronicAddressKind = [];
+    }
+
+    /**
+     * Returns Electronic Address Value.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has no
+     * electronic address.
+     */
+    public function getElectronicAddressValue(): ?string
+    {
+        if (count($this->electronicAddressValue) == 0) {
+            return null;
+        }
+        return $this->electronicAddressValue['value'];
+    }
+
+    /**
+     * Sets Electronic Address Value.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has no
+     * electronic address.
+     *
+     * @maps electronic_address_value
+     */
+    public function setElectronicAddressValue(?string $electronicAddressValue): void
+    {
+        $this->electronicAddressValue['value'] = $electronicAddressValue;
+    }
+
+    /**
+     * Unsets Electronic Address Value.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has no
+     * electronic address.
+     */
+    public function unsetElectronicAddressValue(): void
+    {
+        $this->electronicAddressValue = [];
+    }
+
+    /**
+     * Returns Autopay Enrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as
+     * `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+     */
+    public function getAutopayEnrollment(): ?string
+    {
+        if (count($this->autopayEnrollment) == 0) {
+            return null;
+        }
+        return $this->autopayEnrollment['value'];
+    }
+
+    /**
+     * Sets Autopay Enrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as
+     * `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+     *
+     * @maps autopay_enrollment
+     */
+    public function setAutopayEnrollment(?string $autopayEnrollment): void
+    {
+        $this->autopayEnrollment['value'] = $autopayEnrollment;
+    }
+
+    /**
+     * Unsets Autopay Enrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as
+     * `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+     */
+    public function unsetAutopayEnrollment(): void
+    {
+        $this->autopayEnrollment = [];
+    }
+
+    /**
      * Converts the Customer object to a human-readable string representation.
      *
      * @return string The string representation of the Customer object.
@@ -1341,6 +1461,9 @@ class Customer implements \JsonSerializable
                 'defaultAutoRenewalProfileId' => $this->getDefaultAutoRenewalProfileId(),
                 'maxioid' => $this->getMaxioid(),
                 'brandingThemeId' => $this->getBrandingThemeId(),
+                'electronicAddressKind' => $this->getElectronicAddressKind(),
+                'electronicAddressValue' => $this->getElectronicAddressValue(),
+                'autopayEnrollment' => $this->getAutopayEnrollment(),
                 'additionalProperties' => $this->additionalProperties
             ]
         );
@@ -1505,6 +1628,15 @@ class Customer implements \JsonSerializable
         }
         if (!empty($this->brandingThemeId)) {
             $json['branding_theme_id']               = $this->brandingThemeId['value'];
+        }
+        if (!empty($this->electronicAddressKind)) {
+            $json['electronic_address_kind']         = $this->electronicAddressKind['value'];
+        }
+        if (!empty($this->electronicAddressValue)) {
+            $json['electronic_address_value']        = $this->electronicAddressValue['value'];
+        }
+        if (!empty($this->autopayEnrollment)) {
+            $json['autopay_enrollment']              = $this->autopayEnrollment['value'];
         }
         $json = array_merge($json, $this->additionalProperties);
 

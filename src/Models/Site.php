@@ -126,6 +126,21 @@ class Site implements \JsonSerializable
     private $test;
 
     /**
+     * @var bool|null
+     */
+    private $entitlementsEnabled;
+
+    /**
+     * @var bool|null
+     */
+    private $walletsEnabled;
+
+    /**
+     * @var string[]|null
+     */
+    private $acceptedPaymentTypes;
+
+    /**
      * Returns Id.
      */
     public function getId(): ?int
@@ -538,6 +553,72 @@ class Site implements \JsonSerializable
     }
 
     /**
+     * Returns Entitlements Enabled.
+     * Whether Entitlements is enabled for this site.
+     */
+    public function getEntitlementsEnabled(): ?bool
+    {
+        return $this->entitlementsEnabled;
+    }
+
+    /**
+     * Sets Entitlements Enabled.
+     * Whether Entitlements is enabled for this site.
+     *
+     * @maps entitlements_enabled
+     */
+    public function setEntitlementsEnabled(?bool $entitlementsEnabled): void
+    {
+        $this->entitlementsEnabled = $entitlementsEnabled;
+    }
+
+    /**
+     * Returns Wallets Enabled.
+     * Whether Wallets is enabled for this site.
+     */
+    public function getWalletsEnabled(): ?bool
+    {
+        return $this->walletsEnabled;
+    }
+
+    /**
+     * Sets Wallets Enabled.
+     * Whether Wallets is enabled for this site.
+     *
+     * @maps wallets_enabled
+     */
+    public function setWalletsEnabled(?bool $walletsEnabled): void
+    {
+        $this->walletsEnabled = $walletsEnabled;
+    }
+
+    /**
+     * Returns Accepted Payment Types.
+     * Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if
+     * no supported payment type is available.
+     *
+     * @return string[]|null
+     */
+    public function getAcceptedPaymentTypes(): ?array
+    {
+        return $this->acceptedPaymentTypes;
+    }
+
+    /**
+     * Sets Accepted Payment Types.
+     * Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if
+     * no supported payment type is available.
+     *
+     * @maps accepted_payment_types
+     *
+     * @param string[]|null $acceptedPaymentTypes
+     */
+    public function setAcceptedPaymentTypes(?array $acceptedPaymentTypes): void
+    {
+        $this->acceptedPaymentTypes = $acceptedPaymentTypes;
+    }
+
+    /**
      * Converts the Site object to a human-readable string representation.
      *
      * @return string The string representation of the Site object.
@@ -569,6 +650,9 @@ class Site implements \JsonSerializable
                 'planlessSubscriptionsEnabled' => $this->planlessSubscriptionsEnabled,
                 'portalEnabled' => $this->portalEnabled,
                 'test' => $this->test,
+                'entitlementsEnabled' => $this->entitlementsEnabled,
+                'walletsEnabled' => $this->walletsEnabled,
+                'acceptedPaymentTypes' => $this->acceptedPaymentTypes,
                 'additionalProperties' => $this->additionalProperties
             ]
         );
@@ -679,6 +763,15 @@ class Site implements \JsonSerializable
         }
         if (isset($this->test)) {
             $json['test']                                       = $this->test;
+        }
+        if (isset($this->entitlementsEnabled)) {
+            $json['entitlements_enabled']                       = $this->entitlementsEnabled;
+        }
+        if (isset($this->walletsEnabled)) {
+            $json['wallets_enabled']                            = $this->walletsEnabled;
+        }
+        if (isset($this->acceptedPaymentTypes)) {
+            $json['accepted_payment_types']                     = $this->acceptedPaymentTypes;
         }
         $json = array_merge($json, $this->additionalProperties);
 

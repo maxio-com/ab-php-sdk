@@ -13,7 +13,7 @@ namespace AdvancedBillingLib\Models;
 use AdvancedBillingLib\ApiHelper;
 use stdClass;
 
-class EventBasedBillingSegmentError implements \JsonSerializable
+class EventBasedBillingSegmentErrorDetails implements \JsonSerializable
 {
     /**
      * @var array|null
@@ -72,14 +72,14 @@ class EventBasedBillingSegmentError implements \JsonSerializable
     }
 
     /**
-     * Converts the EventBasedBillingSegmentError object to a human-readable string representation.
+     * Converts the EventBasedBillingSegmentErrorDetails object to a human-readable string representation.
      *
-     * @return string The string representation of the EventBasedBillingSegmentError object.
+     * @return string The string representation of the EventBasedBillingSegmentErrorDetails object.
      */
     public function __toString(): string
     {
         return ApiHelper::stringify(
-            'EventBasedBillingSegmentError',
+            'EventBasedBillingSegmentErrorDetails',
             [
                 'segments' => $this->segments,
                 'pricePoint' => $this->pricePoint,

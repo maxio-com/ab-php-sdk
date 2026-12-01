@@ -687,6 +687,66 @@ class CustomerBuilder
     }
 
     /**
+     * Sets electronic address kind field.
+     *
+     * @param string|null $value
+     */
+    public function electronicAddressKind(?string $value): self
+    {
+        $this->instance->setElectronicAddressKind($value);
+        return $this;
+    }
+
+    /**
+     * Unsets electronic address kind field.
+     */
+    public function unsetElectronicAddressKind(): self
+    {
+        $this->instance->unsetElectronicAddressKind();
+        return $this;
+    }
+
+    /**
+     * Sets electronic address value field.
+     *
+     * @param string|null $value
+     */
+    public function electronicAddressValue(?string $value): self
+    {
+        $this->instance->setElectronicAddressValue($value);
+        return $this;
+    }
+
+    /**
+     * Unsets electronic address value field.
+     */
+    public function unsetElectronicAddressValue(): self
+    {
+        $this->instance->unsetElectronicAddressValue();
+        return $this;
+    }
+
+    /**
+     * Sets autopay enrollment field.
+     *
+     * @param string|null $value
+     */
+    public function autopayEnrollment(?string $value): self
+    {
+        $this->instance->setAutopayEnrollment($value);
+        return $this;
+    }
+
+    /**
+     * Unsets autopay enrollment field.
+     */
+    public function unsetAutopayEnrollment(): self
+    {
+        $this->instance->unsetAutopayEnrollment();
+        return $this;
+    }
+
+    /**
      * Add an additional property to this model.
      *
      * @param string $name Name of property.

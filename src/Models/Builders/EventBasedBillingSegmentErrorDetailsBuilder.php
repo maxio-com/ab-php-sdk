@@ -10,32 +10,32 @@ declare(strict_types=1);
 
 namespace AdvancedBillingLib\Models\Builders;
 
-use AdvancedBillingLib\Models\EventBasedBillingSegmentError;
+use AdvancedBillingLib\Models\EventBasedBillingSegmentErrorDetails;
 use Core\Utils\CoreHelper;
 
 /**
- * Builder for model EventBasedBillingSegmentError
+ * Builder for model EventBasedBillingSegmentErrorDetails
  *
- * @see EventBasedBillingSegmentError
+ * @see EventBasedBillingSegmentErrorDetails
  */
-class EventBasedBillingSegmentErrorBuilder
+class EventBasedBillingSegmentErrorDetailsBuilder
 {
     /**
-     * @var EventBasedBillingSegmentError
+     * @var EventBasedBillingSegmentErrorDetails
      */
     private $instance;
 
-    private function __construct(EventBasedBillingSegmentError $instance)
+    private function __construct(EventBasedBillingSegmentErrorDetails $instance)
     {
         $this->instance = $instance;
     }
 
     /**
-     * Initializes a new Event Based Billing Segment Error Builder object.
+     * Initializes a new Event Based Billing Segment Error Details Builder object.
      */
     public static function init(): self
     {
-        return new self(new EventBasedBillingSegmentError());
+        return new self(new EventBasedBillingSegmentErrorDetails());
     }
 
     /**
@@ -73,9 +73,9 @@ class EventBasedBillingSegmentErrorBuilder
     }
 
     /**
-     * Initializes a new Event Based Billing Segment Error object.
+     * Initializes a new Event Based Billing Segment Error Details object.
      */
-    public function build(): EventBasedBillingSegmentError
+    public function build(): EventBasedBillingSegmentErrorDetails
     {
         return CoreHelper::clone($this->instance);
     }

@@ -45,6 +45,9 @@
 | `defaultAutoRenewalProfileId` | `?int` | Optional | The default auto-renewal profile ID for the customer | getDefaultAutoRenewalProfileId(): ?int | setDefaultAutoRenewalProfileId(?int defaultAutoRenewalProfileId): void |
 | `maxioid` | `?string` | Optional | The Maxio-generated unique identifier for the customer. | getMaxioid(): ?string | setMaxioid(?string maxioid): void |
 | `brandingThemeId` | `?int` | Optional | The ID of the Branding Theme assigned to this customer as the customer's default Branding Theme. This customer-level Branding Theme is used when a subscription does not have its own subscription-level Branding Theme.  Available only when Branding Themes are enabled for the site. | getBrandingThemeId(): ?int | setBrandingThemeId(?int brandingThemeId): void |
+| `electronicAddressKind` | `?string` | Optional | The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address. | getElectronicAddressKind(): ?string | setElectronicAddressKind(?string electronicAddressKind): void |
+| `electronicAddressValue` | `?string` | Optional | The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address. | getElectronicAddressValue(): ?string | setElectronicAddressValue(?string electronicAddressValue): void |
+| `autopayEnrollment` | `?string` | Optional | The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing. | getAutopayEnrollment(): ?string | setAutopayEnrollment(?string autopayEnrollment): void |
 
 ## Example
 

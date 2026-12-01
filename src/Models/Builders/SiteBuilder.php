@@ -285,6 +285,39 @@ class SiteBuilder
     }
 
     /**
+     * Sets entitlements enabled field.
+     *
+     * @param bool|null $value
+     */
+    public function entitlementsEnabled(?bool $value): self
+    {
+        $this->instance->setEntitlementsEnabled($value);
+        return $this;
+    }
+
+    /**
+     * Sets wallets enabled field.
+     *
+     * @param bool|null $value
+     */
+    public function walletsEnabled(?bool $value): self
+    {
+        $this->instance->setWalletsEnabled($value);
+        return $this;
+    }
+
+    /**
+     * Sets accepted payment types field.
+     *
+     * @param string[]|null $value
+     */
+    public function acceptedPaymentTypes(?array $value): self
+    {
+        $this->instance->setAcceptedPaymentTypes($value);
+        return $this;
+    }
+
+    /**
      * Add an additional property to this model.
      *
      * @param string $name Name of property.

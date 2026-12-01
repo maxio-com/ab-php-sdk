@@ -1,9 +1,9 @@
 
-# Event Based Billing Segment Error
+# Event Based Billing Segment Error Details
 
 ## Structure
 
-`EventBasedBillingSegmentError`
+`EventBasedBillingSegmentErrorDetails`
 
 ## Fields
 
@@ -15,19 +15,19 @@
 ## Example
 
 ```php
-use AdvancedBillingLib\Models\Builders\EventBasedBillingSegmentErrorBuilder;
+use AdvancedBillingLib\Models\Builders\EventBasedBillingSegmentErrorDetailsBuilder;
 use AdvancedBillingLib\ApiHelper;
 
-$eventBasedBillingSegmentError = EventBasedBillingSegmentErrorBuilder::init()
+$eventBasedBillingSegmentErrorDetails = EventBasedBillingSegmentErrorDetailsBuilder::init()
     ->segments(
         [
-            'key0' => ApiHelper::deserialize('{"key1":"val1","key2":"val2"}'),
-            'key1' => ApiHelper::deserialize('{"key1":"val1","key2":"val2"}')
+            'key0' => ApiHelper::deserialize('{"key1":"val1","key2":"val2"}')
         ]
     )
     ->pricePoint(
         [
-            'price_point4'
+            'price_point4',
+            'price_point5'
         ]
     )
     ->build();

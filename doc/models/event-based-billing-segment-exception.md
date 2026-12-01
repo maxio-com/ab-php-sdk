@@ -9,7 +9,7 @@
 
 | Name | Type | Tags | Description | Getter | Setter |
 |  --- | --- | --- | --- | --- | --- |
-| `errors` | [`EventBasedBillingSegmentError`](../../doc/models/event-based-billing-segment-error.md) | Required | - | getErrors(): EventBasedBillingSegmentError | setErrors(EventBasedBillingSegmentError errors): void |
+| `errors` | [`EventBasedBillingSegmentErrorDetails`](../../doc/models/event-based-billing-segment-error-details.md) | Required | - | getErrors(): EventBasedBillingSegmentErrorDetails | setErrors(EventBasedBillingSegmentErrorDetails errors): void |
 
 ## Example
 
