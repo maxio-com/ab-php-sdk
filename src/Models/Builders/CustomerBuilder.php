@@ -467,6 +467,66 @@ class CustomerBuilder
     }
 
     /**
+     * Sets vat country field.
+     *
+     * @param string|null $value
+     */
+    public function vatCountry(?string $value): self
+    {
+        $this->instance->setVatCountry($value);
+        return $this;
+    }
+
+    /**
+     * Unsets vat country field.
+     */
+    public function unsetVatCountry(): self
+    {
+        $this->instance->unsetVatCountry();
+        return $this;
+    }
+
+    /**
+     * Sets entity identifier kind field.
+     *
+     * @param string|null $value
+     */
+    public function entityIdentifierKind(?string $value): self
+    {
+        $this->instance->setEntityIdentifierKind($value);
+        return $this;
+    }
+
+    /**
+     * Unsets entity identifier kind field.
+     */
+    public function unsetEntityIdentifierKind(): self
+    {
+        $this->instance->unsetEntityIdentifierKind();
+        return $this;
+    }
+
+    /**
+     * Sets entity identifier value field.
+     *
+     * @param string|null $value
+     */
+    public function entityIdentifierValue(?string $value): self
+    {
+        $this->instance->setEntityIdentifierValue($value);
+        return $this;
+    }
+
+    /**
+     * Unsets entity identifier value field.
+     */
+    public function unsetEntityIdentifierValue(): self
+    {
+        $this->instance->unsetEntityIdentifierValue();
+        return $this;
+    }
+
+    /**
      * Sets parent id field.
      *
      * @param int|null $value
@@ -623,6 +683,66 @@ class CustomerBuilder
     public function unsetBrandingThemeId(): self
     {
         $this->instance->unsetBrandingThemeId();
+        return $this;
+    }
+
+    /**
+     * Sets electronic address kind field.
+     *
+     * @param string|null $value
+     */
+    public function electronicAddressKind(?string $value): self
+    {
+        $this->instance->setElectronicAddressKind($value);
+        return $this;
+    }
+
+    /**
+     * Unsets electronic address kind field.
+     */
+    public function unsetElectronicAddressKind(): self
+    {
+        $this->instance->unsetElectronicAddressKind();
+        return $this;
+    }
+
+    /**
+     * Sets electronic address value field.
+     *
+     * @param string|null $value
+     */
+    public function electronicAddressValue(?string $value): self
+    {
+        $this->instance->setElectronicAddressValue($value);
+        return $this;
+    }
+
+    /**
+     * Unsets electronic address value field.
+     */
+    public function unsetElectronicAddressValue(): self
+    {
+        $this->instance->unsetElectronicAddressValue();
+        return $this;
+    }
+
+    /**
+     * Sets autopay enrollment field.
+     *
+     * @param string|null $value
+     */
+    public function autopayEnrollment(?string $value): self
+    {
+        $this->instance->setAutopayEnrollment($value);
+        return $this;
+    }
+
+    /**
+     * Unsets autopay enrollment field.
+     */
+    public function unsetAutopayEnrollment(): self
+    {
+        $this->instance->unsetAutopayEnrollment();
         return $this;
     }
 

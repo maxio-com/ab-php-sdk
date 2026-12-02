@@ -241,6 +241,28 @@ class SiteBuilder
     }
 
     /**
+     * Sets list pricing enabled field.
+     *
+     * @param bool|null $value
+     */
+    public function listPricingEnabled(?bool $value): self
+    {
+        $this->instance->setListPricingEnabled($value);
+        return $this;
+    }
+
+    /**
+     * Sets planless subscriptions enabled field.
+     *
+     * @param bool|null $value
+     */
+    public function planlessSubscriptionsEnabled(?bool $value): self
+    {
+        $this->instance->setPlanlessSubscriptionsEnabled($value);
+        return $this;
+    }
+
+    /**
      * Sets portal enabled field.
      *
      * @param bool|null $value
@@ -259,6 +281,39 @@ class SiteBuilder
     public function test(?bool $value): self
     {
         $this->instance->setTest($value);
+        return $this;
+    }
+
+    /**
+     * Sets entitlements enabled field.
+     *
+     * @param bool|null $value
+     */
+    public function entitlementsEnabled(?bool $value): self
+    {
+        $this->instance->setEntitlementsEnabled($value);
+        return $this;
+    }
+
+    /**
+     * Sets wallets enabled field.
+     *
+     * @param bool|null $value
+     */
+    public function walletsEnabled(?bool $value): self
+    {
+        $this->instance->setWalletsEnabled($value);
+        return $this;
+    }
+
+    /**
+     * Sets accepted payment types field.
+     *
+     * @param string[]|null $value
+     */
+    public function acceptedPaymentTypes(?array $value): self
+    {
+        $this->instance->setAcceptedPaymentTypes($value);
         return $this;
     }
 

@@ -144,6 +144,21 @@ class Customer implements \JsonSerializable
     /**
      * @var array
      */
+    private $vatCountry = [];
+
+    /**
+     * @var array
+     */
+    private $entityIdentifierKind = [];
+
+    /**
+     * @var array
+     */
+    private $entityIdentifierValue = [];
+
+    /**
+     * @var array
+     */
     private $parentId = [];
 
     /**
@@ -180,6 +195,21 @@ class Customer implements \JsonSerializable
      * @var array
      */
     private $brandingThemeId = [];
+
+    /**
+     * @var array
+     */
+    private $electronicAddressKind = [];
+
+    /**
+     * @var array
+     */
+    private $electronicAddressValue = [];
+
+    /**
+     * @var array
+     */
+    private $autopayEnrollment = [];
 
     /**
      * Returns First Name.
@@ -873,7 +903,8 @@ class Customer implements \JsonSerializable
      * The VAT business identification number for the customer. This number is used to determine VAT tax
      * opt out rules. It is not validated when added or updated on a customer record. Instead, it is
      * validated via VIES before calculating taxes. Only valid business identification numbers will allow
-     * for VAT opt out.
+     * for VAT opt out. When the customer holds an entity identifier, this field returns that identifier's
+     * value, whatever its kind.
      */
     public function getVatNumber(): ?string
     {
@@ -888,7 +919,8 @@ class Customer implements \JsonSerializable
      * The VAT business identification number for the customer. This number is used to determine VAT tax
      * opt out rules. It is not validated when added or updated on a customer record. Instead, it is
      * validated via VIES before calculating taxes. Only valid business identification numbers will allow
-     * for VAT opt out.
+     * for VAT opt out. When the customer holds an entity identifier, this field returns that identifier's
+     * value, whatever its kind.
      *
      * @maps vat_number
      */
@@ -902,11 +934,121 @@ class Customer implements \JsonSerializable
      * The VAT business identification number for the customer. This number is used to determine VAT tax
      * opt out rules. It is not validated when added or updated on a customer record. Instead, it is
      * validated via VIES before calculating taxes. Only valid business identification numbers will allow
-     * for VAT opt out.
+     * for VAT opt out. When the customer holds an entity identifier, this field returns that identifier's
+     * value, whatever its kind.
      */
     public function unsetVatNumber(): void
     {
         $this->vatNumber = [];
+    }
+
+    /**
+     * Returns Vat Country.
+     * The two-letter ISO 3166-1 country code that qualifies the customer's VAT number. Set to `null` when
+     * an identifier is stored through `entity_identifier_kind` for a kind that is not tied to a VAT
+     * country, meaning `company_reg`, `gln`, `duns`, or `lei`.
+     */
+    public function getVatCountry(): ?string
+    {
+        if (count($this->vatCountry) == 0) {
+            return null;
+        }
+        return $this->vatCountry['value'];
+    }
+
+    /**
+     * Sets Vat Country.
+     * The two-letter ISO 3166-1 country code that qualifies the customer's VAT number. Set to `null` when
+     * an identifier is stored through `entity_identifier_kind` for a kind that is not tied to a VAT
+     * country, meaning `company_reg`, `gln`, `duns`, or `lei`.
+     *
+     * @maps vat_country
+     */
+    public function setVatCountry(?string $vatCountry): void
+    {
+        $this->vatCountry['value'] = $vatCountry;
+    }
+
+    /**
+     * Unsets Vat Country.
+     * The two-letter ISO 3166-1 country code that qualifies the customer's VAT number. Set to `null` when
+     * an identifier is stored through `entity_identifier_kind` for a kind that is not tied to a VAT
+     * country, meaning `company_reg`, `gln`, `duns`, or `lei`.
+     */
+    public function unsetVatCountry(): void
+    {
+        $this->vatCountry = [];
+    }
+
+    /**
+     * Returns Entity Identifier Kind.
+     * The kind of tax or business identifier held by the customer. Returned as `null` when the customer
+     * has no entity identifier, including a legacy customer whose `vat_number` predates entity identifiers.
+     */
+    public function getEntityIdentifierKind(): ?string
+    {
+        if (count($this->entityIdentifierKind) == 0) {
+            return null;
+        }
+        return $this->entityIdentifierKind['value'];
+    }
+
+    /**
+     * Sets Entity Identifier Kind.
+     * The kind of tax or business identifier held by the customer. Returned as `null` when the customer
+     * has no entity identifier, including a legacy customer whose `vat_number` predates entity identifiers.
+     *
+     * @maps entity_identifier_kind
+     * @factory \AdvancedBillingLib\Models\EntityIdentifierKind::checkValue
+     */
+    public function setEntityIdentifierKind(?string $entityIdentifierKind): void
+    {
+        $this->entityIdentifierKind['value'] = $entityIdentifierKind;
+    }
+
+    /**
+     * Unsets Entity Identifier Kind.
+     * The kind of tax or business identifier held by the customer. Returned as `null` when the customer
+     * has no entity identifier, including a legacy customer whose `vat_number` predates entity identifiers.
+     */
+    public function unsetEntityIdentifierKind(): void
+    {
+        $this->entityIdentifierKind = [];
+    }
+
+    /**
+     * Returns Entity Identifier Value.
+     * The value of the customer's tax or business identifier. Returned as `null` when the customer has no
+     * entity identifier.
+     */
+    public function getEntityIdentifierValue(): ?string
+    {
+        if (count($this->entityIdentifierValue) == 0) {
+            return null;
+        }
+        return $this->entityIdentifierValue['value'];
+    }
+
+    /**
+     * Sets Entity Identifier Value.
+     * The value of the customer's tax or business identifier. Returned as `null` when the customer has no
+     * entity identifier.
+     *
+     * @maps entity_identifier_value
+     */
+    public function setEntityIdentifierValue(?string $entityIdentifierValue): void
+    {
+        $this->entityIdentifierValue['value'] = $entityIdentifierValue;
+    }
+
+    /**
+     * Unsets Entity Identifier Value.
+     * The value of the customer's tax or business identifier. Returned as `null` when the customer has no
+     * entity identifier.
+     */
+    public function unsetEntityIdentifierValue(): void
+    {
+        $this->entityIdentifierValue = [];
     }
 
     /**
@@ -1169,6 +1311,111 @@ class Customer implements \JsonSerializable
     }
 
     /**
+     * Returns Electronic Address Kind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`.
+     * Returned as `null` when the customer has no electronic address.
+     */
+    public function getElectronicAddressKind(): ?string
+    {
+        if (count($this->electronicAddressKind) == 0) {
+            return null;
+        }
+        return $this->electronicAddressKind['value'];
+    }
+
+    /**
+     * Sets Electronic Address Kind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`.
+     * Returned as `null` when the customer has no electronic address.
+     *
+     * @maps electronic_address_kind
+     */
+    public function setElectronicAddressKind(?string $electronicAddressKind): void
+    {
+        $this->electronicAddressKind['value'] = $electronicAddressKind;
+    }
+
+    /**
+     * Unsets Electronic Address Kind.
+     * The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`.
+     * Returned as `null` when the customer has no electronic address.
+     */
+    public function unsetElectronicAddressKind(): void
+    {
+        $this->electronicAddressKind = [];
+    }
+
+    /**
+     * Returns Electronic Address Value.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has no
+     * electronic address.
+     */
+    public function getElectronicAddressValue(): ?string
+    {
+        if (count($this->electronicAddressValue) == 0) {
+            return null;
+        }
+        return $this->electronicAddressValue['value'];
+    }
+
+    /**
+     * Sets Electronic Address Value.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has no
+     * electronic address.
+     *
+     * @maps electronic_address_value
+     */
+    public function setElectronicAddressValue(?string $electronicAddressValue): void
+    {
+        $this->electronicAddressValue['value'] = $electronicAddressValue;
+    }
+
+    /**
+     * Unsets Electronic Address Value.
+     * The customer's electronic address identifier value. Returned as `null` when the customer has no
+     * electronic address.
+     */
+    public function unsetElectronicAddressValue(): void
+    {
+        $this->electronicAddressValue = [];
+    }
+
+    /**
+     * Returns Autopay Enrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as
+     * `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+     */
+    public function getAutopayEnrollment(): ?string
+    {
+        if (count($this->autopayEnrollment) == 0) {
+            return null;
+        }
+        return $this->autopayEnrollment['value'];
+    }
+
+    /**
+     * Sets Autopay Enrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as
+     * `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+     *
+     * @maps autopay_enrollment
+     */
+    public function setAutopayEnrollment(?string $autopayEnrollment): void
+    {
+        $this->autopayEnrollment['value'] = $autopayEnrollment;
+    }
+
+    /**
+     * Unsets Autopay Enrollment.
+     * The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as
+     * `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+     */
+    public function unsetAutopayEnrollment(): void
+    {
+        $this->autopayEnrollment = [];
+    }
+
+    /**
      * Converts the Customer object to a human-readable string representation.
      *
      * @return string The string representation of the Customer object.
@@ -1203,6 +1450,9 @@ class Customer implements \JsonSerializable
                 'taxExempt' => $this->taxExempt,
                 'surcharging' => $this->surcharging,
                 'vatNumber' => $this->getVatNumber(),
+                'vatCountry' => $this->getVatCountry(),
+                'entityIdentifierKind' => $this->getEntityIdentifierKind(),
+                'entityIdentifierValue' => $this->getEntityIdentifierValue(),
                 'parentId' => $this->getParentId(),
                 'locale' => $this->getLocale(),
                 'defaultSubscriptionGroupUid' => $this->getDefaultSubscriptionGroupUid(),
@@ -1211,6 +1461,9 @@ class Customer implements \JsonSerializable
                 'defaultAutoRenewalProfileId' => $this->getDefaultAutoRenewalProfileId(),
                 'maxioid' => $this->getMaxioid(),
                 'brandingThemeId' => $this->getBrandingThemeId(),
+                'electronicAddressKind' => $this->getElectronicAddressKind(),
+                'electronicAddressValue' => $this->getElectronicAddressValue(),
+                'autopayEnrollment' => $this->getAutopayEnrollment(),
                 'additionalProperties' => $this->additionalProperties
             ]
         );
@@ -1340,6 +1593,18 @@ class Customer implements \JsonSerializable
         if (!empty($this->vatNumber)) {
             $json['vat_number']                      = $this->vatNumber['value'];
         }
+        if (!empty($this->vatCountry)) {
+            $json['vat_country']                     = $this->vatCountry['value'];
+        }
+        if (!empty($this->entityIdentifierKind)) {
+            $json['entity_identifier_kind']          =
+                EntityIdentifierKind::checkValue(
+                    $this->entityIdentifierKind['value']
+                );
+        }
+        if (!empty($this->entityIdentifierValue)) {
+            $json['entity_identifier_value']         = $this->entityIdentifierValue['value'];
+        }
         if (!empty($this->parentId)) {
             $json['parent_id']                       = $this->parentId['value'];
         }
@@ -1363,6 +1628,15 @@ class Customer implements \JsonSerializable
         }
         if (!empty($this->brandingThemeId)) {
             $json['branding_theme_id']               = $this->brandingThemeId['value'];
+        }
+        if (!empty($this->electronicAddressKind)) {
+            $json['electronic_address_kind']         = $this->electronicAddressKind['value'];
+        }
+        if (!empty($this->electronicAddressValue)) {
+            $json['electronic_address_value']        = $this->electronicAddressValue['value'];
+        }
+        if (!empty($this->autopayEnrollment)) {
+            $json['autopay_enrollment']              = $this->autopayEnrollment['value'];
         }
         $json = array_merge($json, $this->additionalProperties);
 

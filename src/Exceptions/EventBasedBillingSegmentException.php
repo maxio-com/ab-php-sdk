@@ -15,7 +15,7 @@ use AdvancedBillingLib\ApiHelper;
 class EventBasedBillingSegmentException extends ApiException
 {
     /**
-     * @var \AdvancedBillingLib\Models\EventBasedBillingSegmentError
+     * @var \AdvancedBillingLib\Models\EventBasedBillingSegmentErrorDetails
      */
     private $errors;
 
@@ -23,13 +23,13 @@ class EventBasedBillingSegmentException extends ApiException
      * @param string $reason
      * @param \AdvancedBillingLib\Http\HttpRequest $request
      * @param \AdvancedBillingLib\Http\HttpResponse $response
-     * @param \AdvancedBillingLib\Models\EventBasedBillingSegmentError $errors
+     * @param \AdvancedBillingLib\Models\EventBasedBillingSegmentErrorDetails $errors
      */
     public function __construct(
         string $reason,
         \AdvancedBillingLib\Http\HttpRequest $request,
         \AdvancedBillingLib\Http\HttpResponse $response,
-        \AdvancedBillingLib\Models\EventBasedBillingSegmentError $errors
+        \AdvancedBillingLib\Models\EventBasedBillingSegmentErrorDetails $errors
     ) {
         parent::__construct($reason, $request, $response);
         $this->errors = $errors;
@@ -38,7 +38,7 @@ class EventBasedBillingSegmentException extends ApiException
     /**
      * Returns Errors.
      */
-    public function getErrors(): \AdvancedBillingLib\Models\EventBasedBillingSegmentError
+    public function getErrors(): \AdvancedBillingLib\Models\EventBasedBillingSegmentErrorDetails
     {
         return $this->errors;
     }
@@ -49,7 +49,7 @@ class EventBasedBillingSegmentException extends ApiException
      * @required
      * @maps errors
      */
-    public function setErrors(\AdvancedBillingLib\Models\EventBasedBillingSegmentError $errors): void
+    public function setErrors(\AdvancedBillingLib\Models\EventBasedBillingSegmentErrorDetails $errors): void
     {
         $this->errors = $errors;
     }
